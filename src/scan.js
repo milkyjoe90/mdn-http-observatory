@@ -71,15 +71,11 @@ program
   )
   .action(async (siteString, options) => {
     try {
+      const requestPolicy = buildCliRequestPolicy(options);
       /** @type {import("./types.js").ScanOptions} */
-      const scanOptions = {};
-      const requestPolicy = buildCliRequestPolicy({
-        headers: options.headers,
-        sendHeadersOverHttp: options.sendHeadersOverHttp,
-      });
-      if (requestPolicy) {
-        scanOptions.requestPolicy = requestPolicy;
-      }
+      const scanOptions = {
+        ...(requestPolicy && { requestPolicy }),
+      };
       const site = Site.fromSiteString(siteString);
       const result = await scan(site, scanOptions);
       const ret = formatScanResult(result);

@@ -81,7 +81,7 @@ export class Session {
       headers: headerParams,
       cookies: _cookies,
       requestPolicy,
-      requestSigner,
+      requestSigner = null,
     } = {}
   ) {
     this.redirectHistory = [];
@@ -93,7 +93,7 @@ export class Session {
     this.url = url;
     this.jar = new CookieJar();
     this.requestPolicy = normalizeRequestPolicy(requestPolicy);
-    this.requestSigner = requestSigner ?? null;
+    this.requestSigner = requestSigner;
     if (this.requestPolicy?.enableRequestSigning && !this.requestSigner) {
       throw new Error(
         "Request signing is enabled but a request signer was not provided."
